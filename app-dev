@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competição de Ciências</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px 0;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        #quiz-section {
+            background-color: white;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #4CAF50;
+            cursor: pointer;
+            background-color: #e7f5e7;
+        }
+
+        .option-btn:hover {
+            background-color: #d0efd0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏆 Competição de Ciências</h1>
+        <p>Teste seus conhecimentos e descubra se você é um cientista de elite!</p>
+    </header>
+
+    <main>
+        <section id="quiz-section">
+            <h2>Quiz de Ciências</h2>
+            <div id="question-container">
+                <p id="question">Clique em "Próxima Pergunta" para começar!</p>
+            </div>
+            <div id="options-container"></div>
+            <button id="next-btn">Próxima Pergunta</button>
+            <p id="score">Pontuação: 0</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Feito por Irineu Mangani</p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Qual é o planeta mais próximo do Sol?",
+                options: ["Terra", "Mercúrio", "Marte", "Vênus"],
+                answer: "Mercúrio"
+            },
+            {
+                question: "Qual elemento químico tem o símbolo 'O'?",
+                options: ["Ouro", "Oxigênio", "Osmio", "Ósmio"],
+                answer: "Oxigênio"
+            },
+            {
+                question: "Qual é a principal fonte de energia do Sol?",
+                options: ["Fissão nuclear", "Fusão nuclear", "Combustão", "Eletricidade"],
+                answer: "Fusão nuclear"
+            },
+            {
+                question: "Qual é a unidade de medida da força?",
+                options: ["Newton", "Joule", "Watt", "Pascal"],
+                answer: "Newton"
+            }
+        ];
+
+        let currentQuestionIndex = -1;
+        let score = 0;
+
+        const questionEl = document.getElementById("question");
+        const optionsContainer = document.getElementById("options-container");
+        const nextBtn = document.getElementById("next-btn");
+        const scoreEl = document.getElementById("score");
+
+        nextBtn.addEventListener("click", nextQuestion);
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            optionsContainer.innerHTML = "";
+
+            if(currentQuestionIndex >= questions.length) {
+                questionEl.innerText = "Parabéns! Você completou o quiz!";
+                nextBtn.style.display = "none";
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            questionEl.innerText = currentQuestion.question;
+
+            currentQuestion.options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.innerText = option;
+                btn.classList.add("option-btn");
+                btn.addEventListener("click", () => selectAnswer(option));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selected) {
+            const correct = questions[currentQuestionIndex].answer;
+            if(selected === correct) {
+                score++;
+            }
+            scoreEl.innerText = "Pontuação: " + score;
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+        }
+    </script>
+</body>
+</html>
